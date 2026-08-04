@@ -3,10 +3,10 @@ import { getBlockColor } from "@/lib/game/colors";
 export function BlockCell({ value }: { value: number }) {
   const fontSizeClass =
     value >= 10000
-      ? "text-[0.6rem] sm:text-xs"
+      ? "text-xs sm:text-sm"
       : value >= 1000
-        ? "text-xs sm:text-base"
-        : "text-sm sm:text-lg";
+        ? "text-sm sm:text-lg"
+        : "text-base sm:text-xl";
 
   return (
     <div

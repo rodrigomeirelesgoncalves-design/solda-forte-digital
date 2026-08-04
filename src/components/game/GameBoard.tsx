@@ -14,7 +14,7 @@ export function GameBoard({ board, onColumnClick, disabled }: Props) {
 
   return (
     <div
-      className="grid gap-1 sm:gap-1.5 rounded-xl border border-border bg-card/60 p-2 sm:p-3"
+      className="grid gap-1.5 sm:gap-2 rounded-xl border border-border bg-card/60 p-2 sm:p-3"
       style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}
     >
       {visualRows.map((row) =>
