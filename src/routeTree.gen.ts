@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SegmentosRouteImport } from './routes/segmentos'
+import { Route as NeurofusaoRouteImport } from './routes/neurofusao'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -30,6 +31,11 @@ const SegmentosRoute = SegmentosRouteImport.update({
   path: '/segmentos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeurofusaoRoute = NeurofusaoRouteImport.update({
+  id: '/neurofusao',
+  path: '/neurofusao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
@@ -44,6 +50,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/neurofusao': typeof NeurofusaoRoute
   '/segmentos': typeof SegmentosRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/neurofusao': typeof NeurofusaoRoute
   '/segmentos': typeof SegmentosRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -59,21 +67,36 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/neurofusao': typeof NeurofusaoRoute
   '/segmentos': typeof SegmentosRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contato' | '/segmentos' | '/servicos' | '/sobre'
+  fullPaths:
+    | '/'
+    | '/contato'
+    | '/neurofusao'
+    | '/segmentos'
+    | '/servicos'
+    | '/sobre'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contato' | '/segmentos' | '/servicos' | '/sobre'
-  id: '__root__' | '/' | '/contato' | '/segmentos' | '/servicos' | '/sobre'
+  to: '/' | '/contato' | '/neurofusao' | '/segmentos' | '/servicos' | '/sobre'
+  id:
+    | '__root__'
+    | '/'
+    | '/contato'
+    | '/neurofusao'
+    | '/segmentos'
+    | '/servicos'
+    | '/sobre'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
+  NeurofusaoRoute: typeof NeurofusaoRoute
   SegmentosRoute: typeof SegmentosRoute
   ServicosRoute: typeof ServicosRoute
   SobreRoute: typeof SobreRoute
@@ -102,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SegmentosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neurofusao': {
+      id: '/neurofusao'
+      path: '/neurofusao'
+      fullPath: '/neurofusao'
+      preLoaderRoute: typeof NeurofusaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contato': {
       id: '/contato'
       path: '/contato'
@@ -122,6 +152,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
+  NeurofusaoRoute: NeurofusaoRoute,
   SegmentosRoute: SegmentosRoute,
   ServicosRoute: ServicosRoute,
   SobreRoute: SobreRoute,

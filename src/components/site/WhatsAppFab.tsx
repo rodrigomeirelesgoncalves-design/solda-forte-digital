@@ -1,7 +1,12 @@
 import { MessageCircle } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
 import { WHATSAPP_URL } from "@/lib/site";
 
 export function WhatsAppFab() {
+  const { pathname } = useLocation();
+  // The game board also anchors to the bottom-right corner, so keep this widget out of its way there.
+  if (pathname.startsWith("/neurofusao")) return null;
+
   return (
     <a
       href={WHATSAPP_URL}
